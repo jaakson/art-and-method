@@ -1,46 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
-
-  <title>Art & Method</title>
-
-  <meta name="description" content="A little playground." />
+  <title>Art &amp; Method | product ingredients</title>
+  <meta name="description" content="Product descriptions for Art &amp; Method." />
   <meta name="author" content="Maja Jaakson" />
-
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500&family=Lato&display=swap"
-    rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
 
   <style>
-
-.amiri-regular {
-  font-family: "Amiri", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.amiri-bold {
-  font-family: "Amiri", serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
     @font-face {
-  font-family: "Chrome Slab";
-  src: url(./ChromeSlab-Regular.woff);
-}
+      font-family: "Chrome Slab";
+      src: url("./ChromeSlab-Regular.woff") format("woff");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
-      --mouse-maize: #E8E2CF;
+      color-scheme: light;
+      --mouse-maize: #e8e2cf;
       --dark-maize: #dfd3ad;
-      --line-grey: #6E6C62;
+      --line-grey: #6e6c62;
       --cool-drab: #757a64;
       --pale-drab: #96916f;
       --deep-drab: #7a734a;
@@ -49,120 +33,797 @@
       --charcoal: #302b25;
       --almost-black: #25211f;
       --brown: #614735;
-      --column-width: clamp(20px, 4vw, 200px)
+      --paper: #f7f3e9;
     }
 
-body, input {
-  font-family: "Amiri", serif;
-  font-size: 1rem;
-}
+    * {
+      box-sizing: border-box;
+    }
 
     body {
-      height: 100vh;
+      margin: 0;
       color: var(--almost-black);
-      background-color: var(--dark-maize);
+      background: var(--mouse-maize);
+      font-family: "Amiri", Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--brown);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 0.08em;
+    }
+
+    a:hover {
+      text-decoration-thickness: 0.15em;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brown);
+      outline-offset: 5px;
+    }
+
+    .skip-link {
+      display: none;
+      position: absolute;
+      top: 0.5rem;
+      left: 1rem;
+      z-index: 1;
+      padding: 0.5rem 1rem;
+      color: var(--paper);
+      background: var(--charcoal);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:first-of-type {
+      display: block;
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    .shell {
+      width: min(76rem, 100% - 3rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      padding-block: 2rem 1.5rem;
+    }
+
+    .wordmark {
+      color: var(--almost-black);
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-transform: lowercase;
+      text-decoration: none;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--brown);
+      font-family: system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .product-nav {
+      border-block: 1px solid var(--line-grey);
+      padding-block: 0.75rem;
+    }
+
+    .product-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .product-nav a {
+      display: flex;
       align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid transparent;
+      border-radius: 0.25rem;
+      color: var(--charcoal);
+      font-family: system-ui, sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      text-transform: lowercase;
+      text-decoration: none;
+    }
+
+    .product-nav a:hover {
+      border-color: var(--brown);
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+
+    main {
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .view {
+      scroll-margin-block-start: 1.5rem;
+    }
+
+    /* Without :has() support, every section remains available as an anchor destination. */
+    @supports selector(:has(*)) {
+      .skip-link:first-of-type {
+        display: none;
+      }
+
+      body:not(:has(main > .view:target)) .skip-link[href="#introduction"],
+      body:has(#introduction:target) .skip-link[href="#introduction"],
+      body:has(#shea-goodnight:target) .skip-link[href="#shea-goodnight"],
+      body:has(#better-nail-oil:target) .skip-link[href="#better-nail-oil"],
+      body:has(#winter-wonderhands:target) .skip-link[href="#winter-wonderhands"],
+      body:has(#speedrunner:target) .skip-link[href="#speedrunner"],
+      body:has(#perfectionist:target) .skip-link[href="#perfectionist"],
+      body:has(#final-gloss:target) .skip-link[href="#final-gloss"],
+      body:has(#handmade-nail-polish:target) .skip-link[href="#handmade-nail-polish"],
+      body:has(#fragrances:target) .skip-link[href="#fragrances"] {
+        display: block;
+      }
+
+      .view {
+        display: none;
+      }
+
+      .view:target,
+      main:not(:has(> .view:target)) > #introduction {
+        display: block;
+      }
+
+      body:not(:has(main > .view:target)) .product-nav a[href="#introduction"],
+      body:has(#introduction:target) .product-nav a[href="#introduction"],
+      body:has(#shea-goodnight:target) .product-nav a[href="#shea-goodnight"],
+      body:has(#better-nail-oil:target) .product-nav a[href="#better-nail-oil"],
+      body:has(#winter-wonderhands:target) .product-nav a[href="#winter-wonderhands"],
+      body:has(#speedrunner:target) .product-nav a[href="#speedrunner"],
+      body:has(#perfectionist:target) .product-nav a[href="#perfectionist"],
+      body:has(#final-gloss:target) .product-nav a[href="#final-gloss"],
+      body:has(#handmade-nail-polish:target) .product-nav a[href="#handmade-nail-polish"],
+      body:has(#fragrances:target) .product-nav a[href="#fragrances"] {
+        border-color: var(--charcoal);
+        color: var(--paper);
+        background: var(--charcoal);
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
     }
 
     h1 {
-      font-family: "Chrome Slab";
-      font-size: 3.5rem;
-      text-align: center;
+      max-width: 18ch;
+      margin: 1rem 0 1.5rem;
+      font-family: "Chrome Slab", Georgia, serif;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
     }
 
-    .content {
-      width: min(30rem, 80vw);
+    main > .view h1 {
+      font-variant-ligatures: common-ligatures;
+      font-feature-settings: "liga" 1;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .form-wrapper {
-      background-color: var(--mouse-maize);
-      padding: 0rem 1rem 1rem 1rem;
-      border: 1px solid var(--pink-brown)
+    main > .view#perfectionist h1,
+    main > .view#handmade-nail-polish h1 {
+      font-variant-ligatures: no-common-ligatures;
+      font-feature-settings: "liga" 0;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.3;
     }
 
     p {
-      line-height: 1.2rem;
+      max-width: 60ch;
+      margin: 0 0 1rem;
+    }
+
+    .intro-layout,
+    .product-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .intro-layout {
+      grid-template-rows: max-content 1fr;
+      row-gap: 0;
+    }
+
+    .intro-layout > .note {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+
+    .intro-layout > .newsletter {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .lede {
+      max-width: 44ch;
+      font-size: 1.375rem;
+      line-height: 1.5;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding-block: 0.5rem;
+      font-weight: 700;
+    }
+
+    .text-link svg {
+      flex: none;
+      width: 1.5em;
+      height: 1.5em;
+    }
+
+    .note,
+    .ingredients {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--line-grey);
+      border-radius: 0.25rem;
+      background: var(--paper);
+    }
+
+    .note {
+      border-top: 5px solid var(--deep-drab);
+    }
+
+    .note .eyebrow,
+    .ingredients .eyebrow {
+      margin-bottom: 1rem;
+    }
+
+    .note p:last-child,
+    .ingredients p:last-child {
+      margin-bottom: 0;
+    }
+
+    .newsletter {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line-grey);
+    }
+
+    .instagram-icon {
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-weight: 700;
+    }
+
+    .signup-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    input,
+    button {
+      min-height: 48px;
+      border: 1px solid var(--brown);
+      border-radius: 0.25rem;
+      padding: 0.75rem 1rem;
+      font: inherit;
+      line-height: 1.5;
     }
 
     input {
-      padding-left: 0.5rem;
+      flex: 1 1 12rem;
+      min-width: 0;
+      width: 100%;
+      color: var(--almost-black);
+      background: var(--paper);
     }
 
+    button {
+      color: var(--paper);
+      background: var(--brown);
+      cursor: pointer;
+    }
 
+    button:hover {
+      background: var(--charcoal);
+    }
 
+    .small {
+      margin-top: 0.75rem;
+      font-size: 1rem;
+    }
 
-    form {
+    .product-layout > header {
+      padding-block-end: 1rem;
+    }
+
+    .product-description {
+      padding-inline-start: 1rem;
+      border-inline-start: 3px solid var(--deep-drab);
+    }
+
+    .ingredients-copy {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .scent-note {
+      margin: 1.5rem 0 0;
+      border-top: 1px solid var(--line-grey);
+      padding-top: 1rem;
+      color: var(--brown);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .fragrance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fragrance-grid .ingredients {
+      height: 100%;
+    }
+
+    .fragrance-grid h2 {
+      overflow-wrap: anywhere;
+    }
+
+    .fragrance-grid p {
+      font-size: 1.05rem;
+    }
+
+    #perfectionist .formula-details {
+      border-top: 1px solid var(--line-grey);
+    }
+
+    #perfectionist .formula-details summary {
+      min-height: 44px;
+      padding-block: 0.75rem;
+      color: var(--brown);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #perfectionist .formula-details summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    #perfectionist .formula-details .ingredients-copy {
+      margin: 0.5rem 0 1rem;
+      font-size: 1.125rem;
+      line-height: 1.7;
+    }
+
+    footer {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      border-top: 1px solid var(--line-grey);
+      padding-block: 1.5rem 2rem;
+      color: var(--brown);
+      font-size: 1rem;
     }
 
-button {
-  --b: 1.5px;   /* border thickness */
-  --s: .25em; /* size of the corner */
-  --color: var(--almost-black);
-  
-    font-family: "Amiri", serif;
-  font-size: 1rem;
-  font-weight: 700; 
-  padding: calc(.5em + var(--s)) calc(.9em + var(--s));
-  color: var(--color);
-  --_p: var(--s);
-  background:
-    conic-gradient(from 90deg at var(--b) var(--b),#0000 90deg,var(--color) 0)
-    var(--_p) var(--_p)/calc(100% - var(--b) - 2*var(--_p)) calc(100% - var(--b) - 2*var(--_p));
-  transition: .3s linear, color 0s, background-color 0s;
-  outline: var(--b) solid #0000;
-  outline-offset: .3em;
+    footer p {
+      margin: 0;
+    }
 
-  border: 0;
+    @media (max-width: 48rem) {
+      .intro-layout,
+      .product-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
 
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: manipulation;
-}
+      .intro-layout {
+        grid-template-rows: none;
+      }
 
-button:hover,
-button:focus-visible{
-  --_p: 0px;
-  outline-color: var(--pink-brown);
-  outline-offset: .05em;
-}
+      .intro-layout > .note,
+      .intro-layout > .newsletter {
+        grid-column: auto;
+        grid-row: auto;
+      }
 
-button:active {
-  background: var(--color);
-  color: #fff;
-}
+      .intro-layout > .note {
+        margin-top: clamp(2rem, 6vw, 6rem);
+      }
+    }
 
-    
+    @media (max-width: 30rem) {
+      .shell {
+        width: calc(100% - 2rem);
+      }
+
+      .product-nav li {
+        flex: 1 1 9rem;
+      }
+
+      .product-nav a {
+        height: 100%;
+      }
+    }
+
+    @media print {
+      #perfectionist .formula-details::details-content {
+        content-visibility: visible;
+      }
+
+      #perfectionist .formula-details summary {
+        list-style: none;
+      }
+
+      .skip-link {
+        display: none !important;
+      }
+
+      main > .view {
+        display: block;
+        margin-bottom: 3rem;
+      }
+
+      .product-nav,
+      .newsletter,
+      .text-link {
+        display: none;
+      }
+
+      .intro-layout,
+      .product-layout {
+        display: block;
+      }
+
+      .ingredients {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 
-
 <body>
-<div class="content">
-  <h1>Art & Method</h1>
+  <a class="skip-link" href="#introduction">Skip to content</a>
+  <a class="skip-link" href="#shea-goodnight">Skip to content</a>
+  <a class="skip-link" href="#better-nail-oil">Skip to content</a>
+  <a class="skip-link" href="#winter-wonderhands">Skip to content</a>
+  <a class="skip-link" href="#speedrunner">Skip to content</a>
+  <a class="skip-link" href="#perfectionist">Skip to content</a>
+  <a class="skip-link" href="#final-gloss">Skip to content</a>
+  <a class="skip-link" href="#handmade-nail-polish">Skip to content</a>
+  <a class="skip-link" href="#fragrances">Skip to content</a>
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="index.html">art &amp; method</a>
+      <p class="eyebrow">The ingredient notebook</p>
+    </header>
 
-  <div class="form-wrapper">
-  <p>Handmade nail care products and lacquer-mixing workshops based in Bergen, Norway.</p>
-  <p>Want to stay posted on our webshop launch, future collection releases and more? </p>
-  <form
-  action="https://formspree.io/f/xldbyojb"
-  method="POST"
->
+    <nav class="product-nav" aria-label="Products, fragrances and introduction">
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#better-nail-oil">Better Nail Oil</a></li>
+        <li><a href="#shea-goodnight">Shea Goodnight</a></li>
+        <li><a href="#winter-wonderhands">Winter Wonderhands</a></li>
+        <li><a href="#perfectionist">Perfectionist</a></li>
+        <li><a href="#speedrunner">Speedrunner</a></li>
+        <li><a href="#final-gloss">Final Gloss</a></li>
+        <li><a href="#handmade-nail-polish">Handmade nail polish</a></li>
+        <li><a href="#fragrances">Fragrances</a></li>
+      </ul>
+    </nav>
 
-    <input type="email" name="email" placeholder="Your email here">
+    <main id="main-content" tabindex="-1">
+      <section class="view" id="introduction" aria-labelledby="introduction-title" tabindex="-1">
+        <div class="intro-layout">
+          <div>
+            <p class="eyebrow">Nailcare products handmade in Laskevåg</p>
+            <h1 id="introduction-title">Julemarked 2026</h1>
+            <p class="lede">Hallaien, bonjour, and hello! Thanks for taking an interest in this local cosmetic hobby project.</p>
+            <p>All things Art &amp; Method are handmade with love out of an attic in Bergen, Norway. We proudly produce two kinds of things: affordable-yet-top-notch nailcare products and unique indie polishes in specialty finishes. Everything we make is crafted with care in teeny, tiny batches.</p>
+            <p>To make great nailcare accessible to everyone, we also carry essentials and tools that we use ourselves: Czech glass nail files, neodymium magnets, and a variety of top and base coats.</p>
+
+         </div>
+          <aside class="note" aria-labelledby="inside-title">
+            <p class="eyebrow">The ingredient notebook</p>
+            <h2 id="inside-title">What goes into the products?</h2>
+                        <p>Look at you, asking all the right questions! You've come to the right place.</p>
+            <p>In general, we try to keep our <strong>nail care butters and oils</strong> as simple, natural, and high quality as possible. All unscented products are made with certified organic ingredients and without cheap carrier oils. They're also anhydrous (water-free), so they don't need preservatives to keep them from spoiling.</p>
+            <p>Into <strong>scented products</strong>? We offer loads of scented versions of our butters and oils, too! The fragrance oils we use are generally skin safe, but if you have allergies or are sensitive to certain ingredients, check out <a href="#fragrances">our Fragrances page</a> to make sure you're choosing safely.</p>
+            <p>Our <strong>nail polishes, bases and top coats</strong> are all made with bases free of toluene, formaldehyde, DBP and PVB. We also use only cosmetic grade pigments and glitter.</p>
+            <p>Still want to know more? Visit our product pages (links in the top menu) for more information.</p>
+          </aside>
+          <section class="newsletter" aria-labelledby="newsletter-title">
+            <h2 id="newsletter-title">Stay in the loop</h2>
+            <p>For the latest updates, follow us at <a href="https://www.instagram.com/art.and.method/">@art.and.method</a> on Instagram.</p>
+            <p>Want to hear from us when we hold polish-mixing events and launch our webshop? Sign up below:</p>
+            <form action="https://formspree.io/f/xldbyojb" method="POST">
+              <label for="email">Email address (required)</label>
+              <div class="signup-fields">
+                <input id="email" type="email" name="email" autocomplete="email" aria-describedby="signup-note" required />
+                <button type="submit">Keep me posted</button>
+              </div>
+              <p class="small" id="signup-note">Your signup is submitted through Formspree.</p>
+            </form>
+            <p>To get in touch directly, send an email to <a href="mailto:maja@jaakson.ca">Maja</a> and she'll get back to you.</p>
+          </section>
+        </div>
+      </section>
+      
+      <section class="view" id="better-nail-oil" aria-labelledby="better-nail-oil-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 01</p>
+            <h1 id="better-nail-oil-title">Better Nail Oil</h1>
+            <p class="product-description">Most nail oils on the market today are made using cheap carrier oils to stretch the formula. Ours is made with pure jojoba oil (and a touch of fragrance oil, if you're into that sort of thing). Due to its similarity to the oil your skin naturally produces, jojoba oil absorbs quickly to help keep your skin and nails from cracking, peeling, and just generally having a subpar existence.</p>
+            <p class="product-description">For best results, apply throughout the day, especially after washing your hands.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Better Nail Oil</p>
+            <h2>Ingredients</h2>
+            <p class="ingredients-copy">100% pure, organic jojoba oil.</p>
+            <p class="scent-note">Scented versions also contain fragrance. Explore our <a href="#fragrances">fragrance notes and potential allergens</a>.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section class="view" id="shea-goodnight" aria-labelledby="shea-goodnight-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 02</p>
+            <h1 id="shea-goodnight-title">Shea Goodnight</h1>
+            <p class="product-description">A luxurious, nourishing butter for your fingertips. Shea butter is richer than jojoba oil, but it takes longer to absorb into the skin and nail plate. Apply Shea Goodnight before bed and wake up to better nails and softer skin.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Shea Goodnight</p>
+            <h2>Ingredients</h2>
+            <p class="ingredients-copy">100% pure, organic shea butter.</p>
+            <p class="small"> We use a mix of raw and refined butters to get the best of both worlds: still nourishing, but without a strong shea scent.</p>
+            <p class="scent-note">Scented versions also contain fragrance. Explore our <a href="#fragrances">fragrance notes and potential allergens</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="winter-wonderhands" aria-labelledby="winter-wonderhands-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 03</p>
+            <h1 id="winter-wonderhands-title">Winter Wonderhands</h1>
+            <p class="product-description">A rich, protective hand butter for hands that could use some extra care. This whipped blend of butters and oils combines ingredients in a silky formula that nourishes and softens your skin without leaving it feeling overly greasy.</p>
+            <p class="product-description">Comes in a limited-edition Christmas 2026 jar featuring Northern cardinal art by Maja. The jar is made of Miron glass, which helps keep the whipped butter both fresh and potent for longer than normal glass or aluminum.</p>
+            <p class="product-description"><strong>To ensure your whipped butter stays whipped, store it in a cool place.</strong> It won't go bad it if melts, but it will lose its fluffy texture.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Winter Wonderhands</p>
+            <h2>Ingredients</h2>
+            <p class="ingredients-copy">Organic shea butter, organic cocoa butter, organic mango butter, organic jojoba oil, organic baobab oil, organic arrowroot powder.</p>
+            <p class="scent-note">Scented versions also contain fragrance. Explore our <a href="#fragrances">fragrance notes and potential allergens</a>.</p>
+          </div>
+        </div>
+      </section>
 
 
-  <button type="submit">Keep me posted</button>
-</form>
-</div>
-</div>
+      <section class="view" id="perfectionist" aria-labelledby="perfectionist-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 04</p>
+            <h1 id="perfectionist-title">Perfectionist</h1>
+            <p class="product-description">Set yourself up for a flawless manicure with this blurring base coat that fills out ridges and hides imperfections. You can also use it on its own for that "your nails but better" look. Available in two shades: pink and white.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Perfectionist</p>
+            <h2>Base ingredients</h2>
+            <p class="ingredients-copy">Butyl acetate, ethyl acetate, nitrocellulose, adipic acid/neopentyl glycol/trimellitic anhydride copolymer, acetyl tributyl citrate, isopropyl alcohol, silica, acrylates copolymer, water (aqua), titanium dioxide (ci 77891), aluminum hydroxide, tocopherol.</p>
+            <details class="formula-details">
+              <summary>Pink formula additives</summary>
+              <p class="ingredients-copy">Oryza sativa starch, glycolic acid, n-butyl alcohol, etocrylene, olive oil decyl esters, hibiscus sabdariffa flower extract, hexanal, squalene, lithothamnion calcareum extract, mannitol, iron oxides, triethoxycaprylysilane, diatomaceous earth, zinc sulfate.</p>
+            </details>
+            <details class="formula-details">
+              <summary>White formula additives</summary>
+              <p class="ingredients-copy">Alcohol, triethyl citrate, stearalkonium bentonite, mica, benzotriazolyl dodecyl p-cresol, dilauryl thiodipropionate, sucrose benzoate, argania spinosa kernel oil, tocopheryl acetate, propylene glycol dicaprylate/dicaprate, acetyl methionine, helianthus annuus seed oil, camellia sinensis leaf extract, tris(tetramethylhydroxypiperidinol) citrate, dipropylene glycol dibenzoate, phosphoric acid, triethoxycaprylylsilane, citric acid, mek, ci 60725.</p>
+            </details>
+          </div>
+        </div>
+      </section>
 
+      <section class="view" id="speedrunner" aria-labelledby="speedrunner-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 05</p>
+            <h1 id="speedrunner-title">SPEEDRUNNER</h1>
+            <p class="product-description">A quick-dry top coat for the impatient. Free of toluene, hooray! For best results, apply over polish that is dry to the touch.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Speedrunner</p>
+            <h2>Ingredients</h2>
+            <p class="ingredients-copy">Ethyl acetate, butyl acetate, cellulose acetate butyrate, isopropyl alcohol, acetyl tributyl citrate, adipic acid/neopentyl glycol/trimellitic anhydride copolymer, acrylates copolymer, benzophenone-1, trimethylpentanediyl dibenzoate, n-butyl alcohol, violet #2.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="final-gloss" aria-labelledby="final-gloss-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 06</p>
+            <h1 id="final-gloss-title">Final Gloss</h1>
+                        <p class="product-description">Looking for a plump, glossy, gel-like finish in a regular ol' air-dry formula? Nothing beats the Final Gloss. For best results, apply over polish that is dry to the touch.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Final Gloss</p>
+            <h2>Ingredients</h2>
+            <p class="ingredients-copy">Butyl acetate, ethyl acetate, acrylates copolymer, dipropylene glycol dibenzoate, nitrocellulose, isopropyl alcohol, etocrylene, trimethylpentanediyl dibenzoate, violet #2.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="handmade-nail-polish" aria-labelledby="handmade-nail-polish-title" tabindex="-1">
+        <div class="product-layout">
+          <header>
+            <p class="eyebrow">The ingredient notebook / 07</p>
+            <h1 id="handmade-nail-polish-title">Handmade nail polish</h1>
+            <p class="product-description">Our polishes are little love letters written to the fandoms and phenomena that inspire them. They're all handmade in very small batches of one to three bottles at a time and use specialty ingredients like thermochromic, photochromic, magnetic, and iridescent pigments.</p>
+            <p class="product-description">All shades are made from suspension bases free of the most questionable chemicals that can be found in nail polish (like dibutyl phthalate, toluene, formaldehyde, formaldehyde resin, camphor, ethyl tosylamide, and xylene). Please note that the ingredients listed here are for the base formulas only, but all of the added pigments and glitter we use are cosmetic grade.</p>
+          </header>
+          <div class="ingredients">
+            <p class="eyebrow">Handmade nail polish</p>
+            <h2>Ingredients</h2>
+            <p>All polishes contain:</p>
+            <p class="ingredients-copy">Butyl acetate, ethyl acetate, nitrocellulose, adipic acid/neopentyl glycol/trimellitic anhydride copolymer, acetyl tributyl citrate, isopropyl alcohol.</p>
+            <p>All polishes may contain some of the following:</p>
+            <p class="ingredients-copy">Stearalkonium bentonite, acrylates copolymer, styrene/acrylates copolymer, silica, benzophenone-1, trimethylpentanediyl dibenzoate, n-butyl alcohol, benzophenone-3, violet #2 (ci 60725), stearalkonium hectorite, citric acid, alcohol denat., sucrose benzoate, sucrose acetate isobutyrate.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="fragrances" aria-labelledby="fragrances-title" tabindex="-1">
+        <header>
+          <p class="eyebrow">The ingredient notebook</p>
+          <h1 id="fragrances-title">Fragrances</h1>
+          <p class="lede">A guide to the fragrances we use in our hand and nail care products.</p>
+          <p>Scent notes describe how a fragrance smells, not necessarily what it contains. Please note that the potential allergens below are based on available supplier disclosures for the fragrance oils and blend components. All fragrances are considered skin-safe but may still cause reactions in sensitive individuals.</p>
+          <p>Keep all scented products out of reach of small children.</p>
+        </header>
+
+        <div class="fragrance-grid">
+          <article class="ingredients">
+            <h2>Afterski</h2>
+            <p><strong>Scent notes:</strong> Lavender, geranium, lemon, mahogany, cedarwood, oak, teakwood and musk.</p>
+            <p><strong>Potential allergens:</strong> Benzyl benzoate, hexyl cinnamal.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Amaretto Nightcap</h2>
+            <p><strong>Scent notes:</strong> Sweet amaretto, spiced rum, vanilla bean, whipped cream, brown sugar and warm spice.</p>
+            <p><strong>Potential allergens:</strong> Nutmeg, lemon and cedarwood oils may cause sensitivity.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Apple Cider? I Hardly Know Her!</h2>
+            <p><strong>Scent notes:</strong> Floral notes, cinnamon, citrus, apple, berry, greenery, cedar and pecan.</p>
+            <p><strong>Potential allergens:</strong> Orange essence, patchouli and cedarwood oils may cause sensitivity.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Bourbon Berry Splash</h2>
+            <p><strong>Scent notes:</strong> Garden strawberries, apricot nectar and bourbon vanilla.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Dust on Vinyl</h2>
+            <p><strong>Scent notes:</strong> Tobacco leaves, honey bourbon, incense, rosewood, sunbaked spice, suede, sugarcane, oud and liquid amber.</p>
+            <p><strong>Potential allergens:</strong> Vanillin, ethyl vanillin.</p>
+          </article>
+          <article class="ingredients">
+            <h2>God morgen</h2>
+            <p><strong>Scent notes:</strong> Lime, green basil and mandarin orange.</p>
+            <p><strong>Potential allergens:</strong> Linalool, tangerine oil, lime oil.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Just Coasting</h2>
+            <p><strong>Scent notes:</strong> Eucalyptus, marine, honeydew melon, green leaves, lavender, sage, cedar, amber, benzoin and cypress.</p>
+            <p><strong>Potential allergens:</strong> Lemon, geranium, cedarwood and lavender oils may cause sensitivity.</p>
+          </article>
+          <article class="ingredients">
+            <h2>London Fog</h2>
+            <p><strong>Scent notes:</strong> Vanilla and bergamot, based on the blend components.</p>
+            <p><strong>Potential allergens:</strong> Vanillin, tetramethyl acetyloctahydronaphthalenes (OTNE), bergamot peel oil.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Make Like a Pomelo Tree</h2>
+            <p><strong>Scent notes:</strong> Orange citrus, white grapefruit and white musk.</p>
+            <p><strong>Potential allergens:</strong> Limonene, rose ketones (delta-damascone).</p>
+          </article>
+          <article class="ingredients">
+            <h2>McIntosh &amp; Petrichor</h2>
+            <p><strong>Scent notes:</strong> Apple, brown sugar and cedarwood.</p>
+            <p><strong>Potential allergens:</strong> Patchouli oil may cause sensitivity.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Pine &amp; Pomander</h2>
+            <p><strong>Scent notes:</strong> Citrus, pine, clove, musk and woody notes.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Pure Silk</h2>
+            <p><strong>Scent notes:</strong> Black amber plum, creme de cassis, jasmine, Brazilian orchid, vanilla woods and musk.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Siesta</h2>
+            <p><strong>Scent notes:</strong> Lemon, mandarin blossom, sea water, coconut, grapefruit blossom, palm leaf, waterlily, driftwood, musk, sea moss and amberwood.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Sissel's Seashells</h2>
+            <p><strong>Scent notes:</strong> Agave, ozone, sea salt, driftwood, sea and moss.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Spa Culture</h2>
+            <p><strong>Scent notes:</strong> Cool mint, fresh geranium, earthy mushroom, lavender herbs and wild rose.</p>
+            <p><strong>Potential allergens:</strong> Benzyl benzoate, linalool, citronellol, geraniol, limonene.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Spring Clean</h2>
+            <p><strong>Scent notes:</strong> Green leaves, rose, lily of the valley, sandalwood and ozone.</p>
+            <p><strong>Potential allergens:</strong> Cedarwood oil may cause sensitivity.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Sweet Dreams &amp; Tonka Beans</h2>
+            <p><strong>Scent notes:</strong> Caramelized vanilla, sea salt, toasted macadamia nut, white chocolate, caramel, tonka bean and coconut blossom.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+          <article class="ingredients">
+            <h2>Taken for Pomegranate</h2>
+            <p><strong>Scent notes:</strong> Pomegranate, mango and orange, based on the blend components.</p>
+            <p><strong>Potential allergens:</strong> Benzyl benzoate, orange peel oils (citrus aurantium and citrus aurantium dulcis), lemon peel oil (citrus limon), geraniol, geranyl acetate, hexamethylindanopyran, limonene, menthol.</p>
+          </article>
+          <article class="ingredients">
+            <h2>Tillsonburg for Thanksgiving</h2>
+            <p><strong>Scent notes:</strong> Spiced pumpkin, cinnamon sugar, whipped marshmallow, vanilla cream, caramel drizzle and warm amber.</p>
+            <p><i>No known potential allergens.</i></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Art &amp; Method &middot; <a href="https://www.instagram.com/art.and.method/"><svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a></p>
+      <p>&copy; 2026</p>
+    </footer>
+  </div>
 </body>
 
 </html>
